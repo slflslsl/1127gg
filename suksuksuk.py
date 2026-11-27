@@ -9,32 +9,6 @@
 # - 숫자 1개 이상 포함
 # - 영문자 1개 이상 포함
 # 지키지 않은 규칙을 모두 출력하고, 통과할 때까지 다시 입력 받으세요.
-password = input('비밀번호 입력: ').strip()
-lcheck = len(password)
-if ' ' in password:
-    print('공백을 포함할 수 없습니다')
-if lcheck <= 8:
-    print("비밀번호는 8자 이상이어야 됩니다")
-
-has_digit = False
-for ch in password:
-    if ch.isdigit():
-        has_digit =True
-        break
-
-if not has_digit:
-    print('숫자를 1개 이상 포함해야 됩니다')
-
-has_alpha = False
-for ch in password:
-    if ch.isascii() and ch.isalpha():
-        has_alpha = True
-        break
-
-if not has_alpha:
-    print("영문자를 1개 이상 포함해야 됩니다.")
-
-
 
 # 입력 예) abc 123
 # 출력 예)
@@ -46,6 +20,38 @@ if not has_alpha:
 # 입력 예) pass1234
 # 출력 예)
 # 사용 가능한 비밀번호입니다
+
+
+
+# while True:
+#     password = input('비밀번호 입력: ')
+#     lcheck = len(password)
+#     if ' ' in password:
+#         print('공백을 포함할 수 없습니다')
+#     if lcheck < 8:
+#         print("비밀번호는 8자 이상이어야 됩니다")
+
+#     has_digit = False
+#     has_alpha = False
+
+#     for ch in password:
+#         if ch.isdigit():
+#             has_digit = True
+
+#         if ch.isascii() and ch.isalpha():
+#             has_alpha = True
+
+#     if not has_digit:
+#         print('숫자를 1개 이상 포함해야 됩니다')
+
+#     if not has_alpha:
+#         print("영문자를 1개 이상 포함해야 됩니다.")
+
+#     if ' ' not in password and lcheck >= 8 and has_digit and has_alpha:
+#         print('사용 가능한 비밀번호입니다')
+#         break
+
+
 
 # ──────────────────────────────
 # 문제2) 단어 빈도 세기 [문자열 메서드, 딕셔너리, for]
@@ -62,6 +68,26 @@ if not has_alpha:
 # learning 1
 # 가장 많이 나온 단어: python 3
 
+# s = 'Python is fun. Python is easy! Learning python is FUN?'
+# s = s.replace('.', '').replace(',', '').replace('!', '').replace('?', '').lower()
+# print(s)
+
+# words = s.split()
+# word_count = {}
+
+# for word in words:
+#     if word in word_count:
+#         word_count[word] += 1
+#     else:
+#         word_count[word] = 1
+
+# print(word_count)
+
+# for word, count in word_count.items():
+#     if max(word_count.values()) == count:
+#         print(word, count)
+#         break
+    
 # ──────────────────────────────
 # 문제3) 소수 찾기 [중첩 반복, break, for-else]
 # 숫자 N을 입력 받아서 2부터 N까지의 소수(1과 자기 자신으로만 나누어떨어지는 수)를
@@ -71,6 +97,20 @@ if not has_alpha:
 # 출력 예)
 # [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 # 소수의 개수: 10
+
+
+# n = int(input(" 여기에 숫자를 입력하세요. : ").strip())
+# primes = []
+# for u in range(2, n + 1):
+#     for j in range(2, u):
+#         if u % j == 0:
+#             break
+#     else:
+#         primes.append(u)
+    
+# print(f'{primes} 소수의 개수: {len(primes)}')
+
+
 
 # ──────────────────────────────
 # 문제4) 좌석 예약 [2차원 리스트, while, 조건문]
