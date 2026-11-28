@@ -23,33 +23,33 @@
 
 
 
-# while True:
-#     password = input('비밀번호 입력: ')
-#     lcheck = len(password)
-#     if ' ' in password:
-#         print('공백을 포함할 수 없습니다')
-#     if lcheck < 8:
-#         print("비밀번호는 8자 이상이어야 됩니다")
+while True:
+    password = input('비밀번호 입력: ')
+    lcheck = len(password)
+    if ' ' in password:
+        print('공백을 포함할 수 없습니다')
+    if lcheck < 8:
+        print("비밀번호는 8자 이상이어야 됩니다")
 
-#     has_digit = False
-#     has_alpha = False
+    has_digit = False
+    has_alpha = False
 
-#     for ch in password:
-#         if ch.isdigit():
-#             has_digit = True
+    for ch in password:
+        if ch.isdigit():
+            has_digit = True
 
-#         if ch.isascii() and ch.isalpha():
-#             has_alpha = True
+        if ch.isascii() and ch.isalpha():
+            has_alpha = True
 
-#     if not has_digit:
-#         print('숫자를 1개 이상 포함해야 됩니다')
+    if not has_digit:
+        print('숫자를 1개 이상 포함해야 됩니다')
 
-#     if not has_alpha:
-#         print("영문자를 1개 이상 포함해야 됩니다.")
+    if not has_alpha:
+        print("영문자를 1개 이상 포함해야 됩니다.")
 
-#     if ' ' not in password and lcheck >= 8 and has_digit and has_alpha:
-#         print('사용 가능한 비밀번호입니다')
-#         break
+    if ' ' not in password and lcheck >= 8 and has_digit and has_alpha:
+        print('사용 가능한 비밀번호입니다')
+        break
 
 
 
@@ -68,25 +68,25 @@
 # learning 1
 # 가장 많이 나온 단어: python 3
 
-# s = 'Python is fun. Python is easy! Learning python is FUN?'
-# s = s.replace('.', '').replace(',', '').replace('!', '').replace('?', '').lower()
-# print(s)
+s = 'Python is fun. Python is easy! Learning python is FUN?'
+s = s.replace('.', '').replace(',', '').replace('!', '').replace('?', '').lower()
+print(s)
 
-# words = s.split()
-# word_count = {}
+words = s.split()
+word_count = {}
 
-# for word in words:
-#     if word in word_count:
-#         word_count[word] += 1
-#     else:
-#         word_count[word] = 1
+for word in words:
+    if word in word_count:
+        word_count[word] += 1
+    else:
+        word_count[word] = 1
 
-# print(word_count)
+print(word_count)
 
-# for word, count in word_count.items():
-#     if max(word_count.values()) == count:
-#         print(word, count)
-#         break
+for word, count in word_count.items():
+    if max(word_count.values()) == count:
+        print(word, count)
+        break
     
 # ──────────────────────────────
 # 문제3) 소수 찾기 [중첩 반복, break, for-else]
@@ -99,16 +99,16 @@
 # 소수의 개수: 10
 
 
-# n = int(input(" 여기에 숫자를 입력하세요. : ").strip())
-# primes = []
-# for u in range(2, n + 1):
-#     for j in range(2, u):
-#         if u % j == 0:
-#             break
-#     else:
-#         primes.append(u)
+n = int(input(" 여기에 숫자를 입력하세요. : ").strip())
+primes = []
+for u in range(2, n + 1):
+    for j in range(2, u):
+        if u % j == 0:
+            break
+    else:
+        primes.append(u)
     
-# print(f'{primes} 소수의 개수: {len(primes)}')
+print(f'{primes} \n 소수의 개수: {len(primes)}')
 
 
 
@@ -131,6 +131,48 @@
 # 3행: O O O O X
 # 남은 좌석: 13
 
+
+
+cinema_seat = [
+    ["O", "O", "O", "O", "O"],
+    ["O", "O", "O", "O", "O"],
+    ["O", "O", "O", "O", "O"]
+]
+
+while True:
+    user_input = input(" 여기에 예약하실 좌석의 행과 열을 입력해주세요! (프로그램이 행과 열을 띄어쓰기로 구분합니다.(종료하시려면 q를 입력하세요.)) : ")
+    if user_input == 'q':
+
+        for i in range(len(cinema_seat)):
+            print(f"{i+1}행: {' '.join(cinema_seat[i])}")
+
+        seats_available = 0
+        for row_seat in cinema_seat:
+            seats_available += row_seat.count("O")
+        
+        print(f"남은 좌석: {seats_available}")
+        print("프로그램을 종료합니다.")
+        break
+
+    reservation = user_input.split()
+
+    try:
+        row = int(reservation[0]) - 1
+        column = int(reservation[1]) - 1 
+    except (ValueError, IndexError):
+        print("행과 열을 숫자로, 그리고 띄어쓰기 해서 입력해주세요 (예: 1 3)")
+        continue
+
+    if not (0 <= row < 3 and 0 <= column < 5):
+        print("없는 좌석입니다")
+    elif cinema_seat[row][column] == "X":
+        print('이미 예약된 좌석입니다')
+    else:
+        cinema_seat[row][column] = "X"
+        print(f'{row + 1}행 {column + 1}열 예약 완료')
+
+
+
 # ──────────────────────────────
 # 문제5) 출석부 비교 [리스트, in / not in]
 # mon = ['김철수', '이영희', '박민수', '최지우', '정하늘']
@@ -146,3 +188,25 @@
 # 월요일만: ['박민수', '정하늘']
 # 화요일만: ['한별', '오세훈']
 # 출석한 학생 수: 7
+mon = ['김철수', '이영희', '박민수', '최지우', '정하늘']
+tue = ['이영희', '최지우', '한별', '김철수', '오세훈']
+
+both = []
+for name in mon:
+    if name in tue:
+        both.append(name)
+print(f'이틀 모두: {both}')
+
+only_came_monday = []
+for name in mon:
+    if name not in tue:
+        only_came_monday.append(name)
+print(f'월요일만: {only_came_monday}')
+
+only_came_tuesday = []
+for name in tue:
+    if name not in mon:
+        only_came_tuesday.append(name)
+print(f'화요일만: {only_came_tuesday}')
+
+print(f'출석한 학생 수: {len(set(mon + tue))}')
