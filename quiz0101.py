@@ -6,17 +6,19 @@
 # 테스트 문장
 # Better late than never, but never late is better.
 # e 10, t 8, r 4
-
-wonmoon = input("Better late than never, but never late is better. 이걸 입력해라 : ").lower()
+wonmoon = input("Better late than never, but never late is better. 이것을 입력하세요 : ").lower()
 
 count = {}
 
-for w in wonmoon:
-    if w.isalpha():
-        count[w] = count.get(w, 0) + 1
-        top_3 = sorted(count.items(), key=lambda x: x[1], reverse=True)[:3]
+for alphabet in wonmoon:
+    if alphabet.isalpha():
+        count[alphabet] = count.get(alphabet, 0) + 1
+print(f'알파벳 개수 : {count}')
 
-print(', '.join(f'{ch} {n}' for ch, n in top_3))
+result = sorted(count.items(), key=lambda x: x[1], reverse=True)[:3]
+
+print(', '.join(f'{key} {value}' for key, value in result))
+
 
 
 # # 문제2)
