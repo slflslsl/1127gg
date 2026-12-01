@@ -67,3 +67,40 @@
 # print()
 # ok[3][1] = 88
 # print(ok)
+
+# max() min() 없이 최댓값 최솟값 구하기
+# numbers = [1, 2, 3, 4, 5, 6, 7, 8]
+
+# big = numbers[0]
+# small = numbers[0]
+
+# for number in numbers[1:]:
+#     if number > big:
+#         big = number
+#     if number < small:
+#         small = number
+
+# # max() min()의 경우
+# print(f' 최댓값 : {big}')
+# print(f' 최솟값 : {small}')
+
+# print(f' 최댓값 : {max(numbers)}')
+# print(f' 최솟값 : {min(numbers)}')
+
+# 딕셔너리 words[inp] = value 이런 꼴 이해  /// 이건 inp에 들어 있는 값을 키로 사용한다는 뜻 // inp[cherry] = '체리'
+# words = {'apple': '사과', 'banana': '바나나'}
+
+# inp = 'cherry'
+# value = '체리'
+
+# words[inp] = value
+# print(words)
+
+# doraemon = {'파란놈': "도라에몽", '안경': "진구"}
+
+# inp = '여자'
+# value = '이슬이'
+
+# doraemon[inp] = value
+# print(doraemon)
+
