@@ -104,3 +104,42 @@
 # doraemon[inp] = value
 # print(doraemon)
 
+dada = ['철수', '영희', '태희', "철수", "영희"]
+
+print(list(dict.fromkeys(dada))) # 순서 지키면서 중복 제거
+
+tags = ["python"]
+more = ['ai', 'code']
+
+tags.extend(more) # 두 리스트 합쳐서 한 리스트로 꺼내기
+print(tags) 
+
+while True:   # 중첩 반복문 기본 틀 ☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+    for i in range(2):
+        for j in range(2):
+            print(i, j)
+    break
+
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+
+class PersonList:
+    def __init__(self):
+        self.person_list = []
+
+    def append_person(self, person):
+        self.person_list.append(person)
+
+
+p1 = Person("김철수")
+p2 = Person("이영희")
+
+people = PersonList()
+
+people.append_person(p1)
+people.append_person(p2)
+
+for person in people.person_list:
+    print(person.name)
