@@ -6,15 +6,13 @@
 # 포인트: while은 "조건이 참인 동안 반복", 안쪽 if는 "반복할 때마다 한 번씩 검사"
 # ══════════════════════════════
 
-
 # 1-1) [읽기] 출력 결과는?
-n = 1
-while n <= 10:
-    if n % 3 == 0:
-        print(n, end=" ")
-        n += 1
-
-# 실행 안 멈춤 아무것도 안 뜨고
+# n = 1
+# while n <= 10:
+#     if n % 3 == 0:
+#         print(n, end=' ')
+#     n += 1
+# 3 6 9
 
 
 # 1-2) [읽기] 출력 결과는? 반복이 언제 끝나나요?
@@ -25,22 +23,59 @@ while n <= 10:
 #     print(n, end=' ')
 #     n -= 1
 
+# 10 9 8 7
+
 # 1-3) [쓰기] while문으로 1부터 20까지 반복하면서 짝수만 더한 합계를 출력하세요.
 # 출력 예) 110
+
+
+# total = 0
+# i = 1
+# while i < 21:
+#     if i % 2 == 0:
+#         total += i
+#     i += 1
+
+# print(total)
 
 # 1-4) [쓰기] 숫자를 계속 입력 받다가 0을 입력하면 멈추고,
 # 양수의 합계와 음수의 개수를 출력하세요.
 # 입력 예) 5 → -2 → 7 → -1 → 0
 # 출력 예) 양수 합계: 12, 음수 개수: 2
 
+
+
+# sum_yang_su = 0
+# gae_su_em_su = 0
+
+# while True:
+#     numbers = int(input("숫자를 계속 입력하다가 0을 입력해서 멈추세요 : "))
+#     if numbers == 0:
+#         print("프로그램을 종료합니다.")
+#         break
+
+#     if numbers > 0:
+#         sum_yang_su += numbers 
+#     elif numbers <= -1:
+#         gae_su_em_su += 1
+
+# print(f"양수 합계: {sum_yang_su}, 음수 개수: {gae_su_em_su}")
+
+
 # 1-5) [읽기] 출력 결과는?
-n = 0
-while n < 5:
-    n += 1
-    if n == 3:
-        continue
-    print(n, end=" ")
+# n = 0
+
+# while n < 5:
+#     n += 1
+#     if n == 3:
+#         continue
+#     print(n, end=' ')
+
 # ※ 추가 질문: n += 1 을 print 아래로 옮기면 어떻게 될까요? 왜 그럴까요?
+# 1 2 4 5 
+# +보다 위에 continue가 있어서 무한반복함
+
+
 
 # 1-6) [쓰기] ATM 만들기
 # 잔액 10000원에서 시작합니다. 출금액을 계속 입력 받다가 'q' 를 입력하면 종료합니다.
@@ -54,6 +89,22 @@ while n < 5:
 # 남은 잔액: 5000
 # 최종 잔액: 5000
 
+# balance = 10000
+
+# while True:
+#     withdrawl = input("출금액을 입력해주세요: ").lower().strip()
+#     if withdrawl == 'q':
+#         print("프로그램을 종료합니다.")
+#         print("최종 잔액:", balance)
+#         break
+
+#     withdrawl = int(withdrawl)
+#     if withdrawl > balance:
+#         print("잔액이 부족합니다")
+#     else:
+#         balance -= withdrawl
+#         print("남은 잔액:", balance)
+        
 # ══════════════════════════════
 # PART 2. for 기본
 # 포인트: for 변수 in 대상: → 대상에서 하나씩 꺼내 변수에 넣고 반복
@@ -61,15 +112,24 @@ while n < 5:
 
 # 2-1) [읽기] 출력 결과는?
 # for i in range(2, 11, 3):
-#   print(i, end=' ')
+#     print(i, end=' ')
+
+# 2 5 8
 
 # 2-2) [읽기] 출력 결과는?
 # for ch in 'ABC':
-#   print(ch * 2, end=' ')
+#     print(ch * 2, end=' ')
+
+# AA BB CC
 
 # 2-3) [쓰기] scores = [72, 95, 88, 64, 81]
 # 80점 이상인 점수의 개수와 그 점수들의 평균을 출력하세요.
 # 출력 예) 80점 이상: 3명, 평균: 88.0
+
+scores = [72, 95, 88, 64, 81]
+
+
+
 
 # 2-4) [쓰기] fruits = ['사과', '바나나', '키위']
 # 번호를 붙여서 출력하세요. (enumerate 사용)
@@ -87,7 +147,7 @@ while n < 5:
 # 2-6) [읽기] 출력 결과는? (result = result + w 였다면 어떻게 달라질까요?)
 # result = ''
 # for w in ['py', 'th', 'on']:
-#   result = w + result
+# result = w + result
 # print(result)
 
 # ══════════════════════════════
@@ -98,8 +158,8 @@ while n < 5:
 
 # 3-1) [읽기] 출력 결과는? 모두 몇 줄이 출력되나요?
 # for i in range(1, 3):
-#   for j in range(1, 4):
-#       print(i, j)
+# for j in range(1, 4):
+# print(i, j)
 
 # 3-2) [쓰기] 2단과 3단을 1~3까지만 출력하세요.
 # 출력 예)
@@ -151,14 +211,13 @@ while n < 5:
 
 # 4-1) [lambda만] 아래 def 함수를 lambda로 바꾸고, 실행 결과를 확인하세요.
 # def triple(x):
-#   return x * 3
+# return x * 3
 # print(triple(4)) # 12
 
 # def bigger(a, b):
-#   if a > b:
-#       return a
-#   return b
-#
+# if a > b:
+# return a
+# return b
 # print(bigger(3, 9)) # 9
 
 # 4-2) [map만] prices = [1000, 2500, 4000]
@@ -202,8 +261,8 @@ while n < 5:
 # 4-7) [거꾸로 풀기] 아래 for문을 sum과 컴프리헨션(또는 map, filter)을 써서 한 줄로 바꾸세요.
 # total = 0
 # for p in products:
-#   if p['stock'] > 0:
-#       total += p['price']
+# if p['stock'] > 0:
+# total += p['price']
 # print(total)
 # 출력 예) 280000
 

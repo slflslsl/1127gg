@@ -104,42 +104,99 @@
 # doraemon[inp] = value
 # print(doraemon)
 
-dada = ['철수', '영희', '태희', "철수", "영희"]
+# dada = ['철수', '영희', '태희', "철수", "영희"]
 
-print(list(dict.fromkeys(dada))) # 순서 지키면서 중복 제거
+# print(list(dict.fromkeys(dada))) # 순서 지키면서 중복 제거
 
-tags = ["python"]
-more = ['ai', 'code']
+# tags = ["python"]
+# more = ['ai', 'code']
 
-tags.extend(more) # 두 리스트 합쳐서 한 리스트로 꺼내기
-print(tags) 
+# tags.extend(more) # 두 리스트 합쳐서 한 리스트로 꺼내기
+# print(tags) 
 
-while True:   # 중첩 반복문 기본 틀 ☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-    for i in range(2):
-        for j in range(2):
-            print(i, j)
-    break
+# while True:   # 중첩 반복문 기본 틀 ☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+#     for i in range(2):
+#         for j in range(2):
+#             print(i, j)
+#     break
 
-class Person:
-    def __init__(self, name):
-        self.name = name
-
-
-class PersonList:
-    def __init__(self):
-        self.person_list = []
-
-    def append_person(self, person):
-        self.person_list.append(person)
+# class Person:
+#     def __init__(self, name):
+#         self.name = name
 
 
-p1 = Person("김철수")
-p2 = Person("이영희")
+# class PersonList:
+#     def __init__(self):
+#         self.person_list = []
 
-people = PersonList()
+#     def append_person(self, person):
+#         self.person_list.append(person)
 
-people.append_person(p1)
-people.append_person(p2)
 
-for person in people.person_list:
-    print(person.name)
+# p1 = Person("김철수")
+# p2 = Person("이영희")
+
+# people = PersonList()
+
+# people.append_person(p1)
+# people.append_person(p2)
+
+# for person in people.person_list:
+#     print(person.name)
+
+a = "3"
+b = "5"
+
+print ( a + b )
+
+print(int(a) + int(b))
+
+print(sum(map(int, [a, b])))
+
+
+numbers = ["3", "5", "10", "2"]
+
+# 문자열 리스트 → 정수로 변환 → 합계
+total = sum(map(int, numbers))
+print(total)  # 20
+
+numbers = ["3", "5", "10"]
+
+# 길게 쓰면
+result = []
+for n in numbers:
+    result.append(int(n))
+
+print(*result)
+
+# 짧게 쓰면
+result = list(map(int, numbers))
+print(*result)
+
+print(*list(map(int, ["3", "5"])))
+
+# def로 정의
+def add_one(x):
+    return x + 1
+
+# lambda 매개변수: 반환할 식
+# lambda로 정의
+add_one = lambda x: x + 1
+
+print(add_one(3))  # 4
+
+
+
+files = ['font', '1.png', '10.jpg', '11.gif', '2.jpg', '3.png', 'table.xslx', 'spec.docx']
+
+exts = list(map(lambda f: f.rsplit('.', 1)[1] if '.' in f else '없음', files))
+print(exts)
+
+exts = []
+
+for f in files:
+    if '.' in f:
+        exts.append(f.rsplit('.', 1)[1])
+    else:
+        exts.append('없음')
+print(exts)
