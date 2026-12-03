@@ -144,59 +144,62 @@
 # for person in people.person_list:
 #     print(person.name)
 
-a = "3"
-b = "5"
+# a = "3"
+# b = "5"
 
-print ( a + b )
+# print ( a + b )
 
-print(int(a) + int(b))
+# print(int(a) + int(b))
 
-print(sum(map(int, [a, b])))
-
-
-numbers = ["3", "5", "10", "2"]
-
-# 문자열 리스트 → 정수로 변환 → 합계
-total = sum(map(int, numbers))
-print(total)  # 20
-
-numbers = ["3", "5", "10"]
-
-# 길게 쓰면
-result = []
-for n in numbers:
-    result.append(int(n))
-
-print(*result)
-
-# 짧게 쓰면
-result = list(map(int, numbers))
-print(*result)
-
-print(*list(map(int, ["3", "5"])))
-
-# def로 정의
-def add_one(x):
-    return x + 1
-
-# lambda 매개변수: 반환할 식
-# lambda로 정의
-add_one = lambda x: x + 1
-
-print(add_one(3))  # 4
+# print(sum(map(int, [a, b])))
 
 
+# numbers = ["3", "5", "10", "2"]
 
-files = ['font', '1.png', '10.jpg', '11.gif', '2.jpg', '3.png', 'table.xslx', 'spec.docx']
+# # 문자열 리스트 → 정수로 변환 → 합계
+# total = sum(map(int, numbers))
+# print(total)  # 20
 
-exts = list(map(lambda f: f.rsplit('.', 1)[1] if '.' in f else '없음', files))
-print(exts)
+# numbers = ["3", "5", "10"]
 
-exts = []
+# # 길게 쓰면
+# result = []
+# for n in numbers:
+#     result.append(int(n))
 
-for f in files:
-    if '.' in f:
-        exts.append(f.rsplit('.', 1)[1])
-    else:
-        exts.append('없음')
-print(exts)
+# print(*result)
+
+# # 짧게 쓰면
+# result = list(map(int, numbers))
+# print(*result)
+
+# print(*list(map(int, ["3", "5"])))
+
+# # def로 정의
+# def add_one(x):
+#     return x + 1
+
+# # lambda 매개변수: 반환할 식
+# # lambda로 정의
+# add_one = lambda x: x + 1
+
+# print(add_one(3))  # 4
+
+
+
+# files = ['font', '1.png', '10.jpg', '11.gif', '2.jpg', '3.png', 'table.xslx', 'spec.docx']
+
+# exts = list(map(lambda f: f.rsplit('.', 1)[1] if '.' in f else '없음', files))
+# print(exts)
+
+# exts = []
+
+# for f in files:
+#     if '.' in f:
+#         exts.append(f.rsplit('.', 1)[1])
+#     else:
+#         exts.append('없음')
+# print(exts)
+
+for i in range(2, 5):
+    print(i)

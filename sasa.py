@@ -126,10 +126,23 @@
 # 80점 이상인 점수의 개수와 그 점수들의 평균을 출력하세요.
 # 출력 예) 80점 이상: 3명, 평균: 88.0
 
-scores = [72, 95, 88, 64, 81]
+# scores = [72, 95, 88, 64, 81]
 
+# isang_80 = []
 
+# for score in scores:
+#     if score >= 80:
+#         isang_80.append(score)
 
+# print(len(isang_80)) # 개수
+
+# total = sum(isang_80)
+# print(total) # 총합
+
+# avg = total / len(isang_80)
+# print(avg) # 평균
+# # 출력 예) 80점 이상: 3명, 평균: 88.0
+# print(f'80점 이상: {len(isang_80)}명, 평균: {avg}')
 
 # 2-4) [쓰기] fruits = ['사과', '바나나', '키위']
 # 번호를 붙여서 출력하세요. (enumerate 사용)
@@ -138,17 +151,37 @@ scores = [72, 95, 88, 64, 81]
 # 2. 바나나
 # 3. 키위
 
+# fruits = ['사과', '바나나', '키위']
+# for key, value in enumerate(fruits, 1):
+#     print(f'{key}. {value}')
+
 # 2-5) [쓰기] stock = {'우유': 3, '빵': 12, '계란': 0, '치즈': 7}
 # 재고가 5개 미만인 상품의 이름과 재고를 출력하세요.
 # 출력 예)
 # 우유 3
 # 계란 0
 
+# stock = {'우유': 3, '빵': 12, '계란': 0, '치즈': 7}
+
+# for c, d in stock.items():
+#     if d < 5:
+#         print(c, d)
+
 # 2-6) [읽기] 출력 결과는? (result = result + w 였다면 어떻게 달라질까요?)
 # result = ''
+
 # for w in ['py', 'th', 'on']:
-# result = w + result
+#     result = w + result
+
 # print(result)
+
+# result = ''
+
+# for w in ['py', 'th', 'on']:
+#     result = result + w
+
+# print(result)
+
 
 # ══════════════════════════════
 # PART 3. 중첩 for
@@ -157,9 +190,11 @@ scores = [72, 95, 88, 64, 81]
 # ══════════════════════════════
 
 # 3-1) [읽기] 출력 결과는? 모두 몇 줄이 출력되나요?
-# for i in range(1, 3):
-# for j in range(1, 4):
-# print(i, j)
+
+# for i in range(1, 3): # 1, 2
+#     for j in range(1, 4): # 1, 3
+#         print(i, j) # 1 1 / 1 2 / 1 3  -> 2 1 / 2 2 / 2 3
+# # 6 
 
 # 3-2) [쓰기] 2단과 3단을 1~3까지만 출력하세요.
 # 출력 예)
@@ -169,6 +204,12 @@ scores = [72, 95, 88, 64, 81]
 # 3 x 1 = 3
 # 3 x 2 = 6
 # 3 x 3 = 9
+
+for i in range(2, 4):
+    for j in range(1, 4):
+        multi = []
+        multi.append(i * j)
+        print(i, 'x',  j, '=', *multi)
 
 # 3-3) [쓰기] classes = {'1반': [80, 90, 70], '2반': [60, 75, 90, 95]}
 # 반별 총점과 평균을 출력하세요. (sum 사용하지 않고 안쪽 for로 더하기)
