@@ -201,5 +201,14 @@
 #         exts.append('없음')
 # print(exts)
 
-for i in range(2, 5):
-    print(i)
+# for i in range(2, 5):
+#     print(i)
+
+# boarding_people = int(input("탑승 인원: ").strip())
+
+# destinations = []
+
+# for people in range(boarding_people):
+#     floor = int(input(f"{people + 1}번 승객 목적지: "))
+#     destinations.append(floor)
+# print(destinations)

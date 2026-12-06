@@ -36,13 +36,64 @@
 # - 메뉴 이름, 가격, 주문 수량을 어떻게 저장할까?
 # - 메뉴가 4개, 10개로 늘어나도 코드를 거의 고치지 않으려면?
 
-class Kiosk:
-
-    def __init__(self):
-        self.total = 0
-        self.order = {}
 
 
+
+# class Kiosk:
+
+    
+
+#     def __init__(self):
+#         self.total = 0
+#         self.cart = {}
+#         self.drink = {
+#             "아메리카노": 3500,
+#             "카페라떼": 4100,
+#             "바닐라라떼": 4300   
+#         }
+
+#     def add_cart(self, name, price, jan):
+#         self.cart[name] = self.cart.get(name, 0) + jan
+#         self.total += price * jan
+
+#     def show_menu(self):
+#         print("======메뉴======")
+#         for i, (name, price) in enumerate(self.drink.items(), start=1):
+#             print(f'{i}.{name}    {price:,}원')
+#         print("===============")
+
+#     def show_cart(self):
+#         return self.cart
+
+
+# user = Kiosk()
+
+# while True:
+#     user.show_menu()
+#     try:
+#         user_input = int(input("메뉴 번호를 입력해주세요: ").strip())
+#         menu_list = list(user.drink.items())
+#         name, price = menu_list[user_input - 1]
+#         jan = int(input("수량을 입력해주세요: "))
+#         user.add_cart(name, price, jan)
+#         chuga = input('추가주문 하시겠습니까?(y/n)').lower().strip()
+#         if chuga == 'n':
+#             # - n 이면 주문한 메뉴별 수량과 금액, 총액을 출력하고 종료
+#             print("=======================")
+#             for name, jan in user.show_cart().items():
+#                 price = user.drink[name]
+#                 print(f"{name} {jan}잔 : {price * jan}원")
+#             print("=======================")
+#             print(f"총액 : {user.total:,}원")
+#             break
+#         if chuga == 'y':
+#             # - y 면 메뉴 보여주기부터 다시 반복
+#             continue
+#     except Exception:
+#         print("잘못 입력하셨습니다. 다시 입력해주세요")
+#         continue
+
+    
 
 
 
@@ -75,6 +126,76 @@ class Kiosk:
 # 99층
 # ...
 # 1층
+
+import random
+
+boarding_people = random.randint(1, 15)
+print(f"탑승 인원: {boarding_people}명")
+
+destinations = []
+weights = []
+onboard = []
+total_weight = 0
+max_weight = int(input("최대 중량: "))
+max_people = int(input("최대 정원: "))
+max_stops = int(input("엘리베이터가 멈출 수 있는 횟수의 제한: ").strip())
+stopped = False
+
+print("\n--- 승객 정보 ---")
+
+for people in range(boarding_people):
+    while True:
+
+        floor = random.randint(2, 100)
+        weight = random.randint(40, 150)
+
+        if floor in destinations:
+            print("이미 입력된 목적지입니다.")
+        else:
+            destinations.append(floor)
+            weights.append(weight)
+            break
+
+for i in range(boarding_people):
+    print(f"{i + 1}번 승객: 목적지 {destinations[i]}층 / 몸무게 {weights[i]}kg")
+
+for i in range(len(weights)):
+    weight = weights[i]
+    floor = destinations[i]
+
+    if total_weight + weight > max_weight:
+        break
+
+    if len(onboard) >= max_people:
+        break
+
+    total_weight += weight
+    onboard.append(floor)
+
+not_boarded = destinations[len(onboard):]
+
+for floor in range(1, 101):
+    if not onboard:
+        break
+    print(f"{floor}층")
+
+    if floor in onboard:
+        if max_stops != 0:
+            print(">>> 도착 (승객하차)")
+            onboard.remove(floor)
+            max_stops -= 1
+            if max_stops == 0 and onboard:
+                print("점검중")
+                print("아직 내리지 못한 승객 목적지: ", *onboard)
+                print("탑승하지 못한 승객 목적지: ", *not_boarded)
+                stopped = True
+                break
+
+if not stopped:
+    for floor in range(99, 0, -1):
+        print(f"{floor}층")
+
+
 
 # 레벨1, 레벨2 문제는 p23_elevator_lv1.py, p23_elevator_lv2.py 에 있습니다.
 
