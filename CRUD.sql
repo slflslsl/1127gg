@@ -738,3 +738,66 @@ delete : DML where 조건 적용후 삭제 가능   특정 행만 삭제       �
 truncate : DDL 전체 포맷 삭제             전체 초기화          빠름
 
 * 트랜잭션 적용시 rollback 가능 ( 오라클 DB의 경우 truncate 적용시 바로 적용 돼버려서 주의해야 된다.)
+
+---------------------------
+ㅇㅇㅇ
+select *
+from celebrity
+select *
+from celebrity_sns
+
+create table celebrity
+(
+	celebrity_id integer primary key, -- 중복 불가능한 기본키(primary key)
+	name varchar(50) not null, -- 반드시 이름이 있어야 되니까 not null
+	agency varchar(100) null -- null 생략 가능 어차피 알아서 null 허용해줌 // NULL 허용, 소속사가 없어도 등록 가능
+)
+
+create table celebrity_sns
+(
+	sns_id integer primary key,
+	celebrity_id integer references celebrity(celebrity_id), -- celebrity 테이블에 있는 celebrity_id 열을 참조(references)한다. 
+	platform varchar(30) not null,
+	account varchar(100) not null
+)
+
+insert into celebrity
+values 
+	(1, '아이유', 'EDAM엔터테인먼트'),
+	(2, '카리나', 'SM엔터테인먼트'),
+	(3, '차은우', '판타지오')
+
+insert into celebrity_sns
+values
+	(1, 1, 'Instagram', 'dlwlrma'),
+	(2, 1, 'YouTube', '이지금'),
+	(3, 2, 'Instagram', 'katarinabluu'),
+	(4, 3, 'Instagram', 'eunwo.o_c')
+
+select 
+	y.name,
+	s.platform,
+	s.account
+FROM celebrity y, celebrity_sns s
+where y.celebrity_id = s.celebrity_id
+
+begin;
+update celebrity_sns
+set account = 'karina_new'
+where celebrity_id = 2
+and platform = 'Instagram';
+
+commit;
+rollback;
+
+delete from celebrity_sns
+where celebrity_id = 1
+and platform = 'YouTube'
+
+delete from celebrity
+where celebrity_id = 1
+
+delete from celebrity_sns
+where celebrity_id = 1
+
+
